@@ -27,28 +27,28 @@ export function ProductCard({ product, onViewDetails, onAddToCart }) {
   const isProductFavorite = isFavorite(product.id)
 
   return (
-    <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 bg-card border-border/50">
+    <Card className="overflow-hidden hover:shadow-lg transition-all duration-300 bg-card border-border/50">
       <CardContent className="p-0">
         {/* Image Section */}
         <div className="relative aspect-square overflow-hidden">
           <img
             src={product.images[currentImageIndex] || "/placeholder.svg"}
             alt={product.name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover transition-transform duration-300"
           />
 
-          {/* Image Navigation */}
+          {/* Image Navigation (Always Visible) */}
           {product.images.length > 1 && (
             <>
               <button
                 onClick={prevImage}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full w-8 h-8 flex items-center justify-center"
               >
                 ‹
               </button>
               <button
                 onClick={nextImage}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full w-8 h-8 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 text-white rounded-full w-8 h-8 flex items-center justify-center"
               >
                 ›
               </button>
@@ -81,8 +81,8 @@ export function ProductCard({ product, onViewDetails, onAddToCart }) {
             <Heart className={`h-4 w-4 ${isProductFavorite ? "fill-current" : ""}`} />
           </Button>
 
-          {/* Quick Actions */}
-          <div className="absolute bottom-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          {/* Eye Icon (Always Visible) */}
+          <div className="absolute bottom-2 right-2 flex gap-1">
             <Button variant="secondary" size="icon" onClick={() => onViewDetails?.(product)}>
               <Eye className="h-4 w-4" />
             </Button>
@@ -91,10 +91,7 @@ export function ProductCard({ product, onViewDetails, onAddToCart }) {
 
         {/* Content Section */}
         <div className="p-4 space-y-3">
-          {/* Brand */}
           <div className="text-sm text-muted-foreground font-medium">{product.brand}</div>
-
-          {/* Name */}
           <h3 className="font-semibold text-lg leading-tight text-balance">{product.name}</h3>
 
           {/* Rating */}
@@ -122,8 +119,6 @@ export function ProductCard({ product, onViewDetails, onAddToCart }) {
 
           {/* Action Buttons */}
           <div className="space-y-2">
-            
-
             <QuickOrderButton product={product} className="w-full" disabled={!product.inStock}>
               <MessageCircle className="h-4 w-4 mr-2" />
               Order via WhatsApp
